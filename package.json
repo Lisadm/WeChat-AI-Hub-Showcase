@@ -1,0 +1,7 @@
+{
+  "name": "wechat-ai-hub-showcase",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}

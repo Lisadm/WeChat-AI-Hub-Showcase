@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Демо WeChat AI Hub на вымышленных диалогах. Перевод, черновики и подтверждение отправки в браузере.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>WeChat AI Hub — демо</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <h1>WeChat AI Hub</h1>
+      <p>Демо на вымышленных диалогах. Все действия выполняются в браузере.</p>
+    </div>
+    <a class="source-link" href="https://github.com/Lisadm/WeChat-AI-Hub-Showcase" target="_blank" rel="noreferrer">Код на GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel sidebar" aria-labelledby="chats-title">
+      <div>
+        <h2 id="chats-title">Чаты</h2>
+        <nav id="chats" aria-label="Учебные чаты"></nav>
+      </div>
+      <section class="sync" aria-labelledby="sync-title">
+        <h3 id="sync-title">Синхронизация</h3>
+        <p id="sync-status" data-enabled="true"></p>
+        <p id="queue-status"></p>
+        <button id="toggle-sync" class="button secondary" type="button">Приостановить</button>
+      </section>
+    </aside>
+
+    <section class="panel timeline" aria-labelledby="chat-title">
+      <header class="panel-header">
+        <div>
+          <h2 id="chat-title"></h2>
+          <p>Чат доступен для чтения</p>
+        </div>
+        <button id="simulate-incoming" class="button secondary" type="button">Учебное входящее</button>
+      </header>
+      <ol id="messages" class="messages"></ol>
+    </section>
+
+    <section class="panel reply" aria-labelledby="reply-title">
+      <header class="panel-header">
+        <h2 id="reply-title">Ответ</h2>
+        <button id="use-sample" class="button text-button" type="button">Подставить пример</button>
+      </header>
+      <div class="reply-body">
+        <label for="draft">Черновик на русском</label>
+        <textarea id="draft" rows="3" maxlength="240" aria-describedby="draft-hint"></textarea>
+        <p id="draft-hint" class="hint">В демо можно перевести фразу из примера и изменить число в ней.</p>
+        <button id="translate" class="button secondary" type="button" disabled>Перевести</button>
+
+        <div class="translation" id="translation" hidden>
+          <div class="field">
+            <h3>Перевод на китайский</h3>
+            <p id="translation-zh" lang="zh-Hans"></p>
+          </div>
+          <div class="field">
+            <h3>Обратный перевод</h3>
+            <p id="translation-back"></p>
+          </div>
+          <button id="insert" class="button secondary" type="button" disabled>Вставить в симулятор</button>
+        </div>
+
+        <div class="send-panel">
+          <h3>Симулятор отправки</h3>
+          <p id="composer" class="composer empty">Поле пустое</p>
+          <button id="send" class="button primary" type="button" disabled>Отправить в симулятор</button>
+          <button id="receipt" class="button secondary" type="button" hidden>Получить подтверждение</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <p id="notice" class="notice" role="status" aria-live="polite"></p>
+  <noscript><p class="notice">Включите JavaScript в браузере, чтобы запустить демо.</p></noscript>
+</body>
+</html>
